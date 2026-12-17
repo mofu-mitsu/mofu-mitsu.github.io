@@ -726,13 +726,15 @@
   <script>
     // ツール検索フィルター
     function filterTools() {
-      const input = document.getElementById('searchInput').value.trim().toLowerCase();
+      // カタカナ⇔ひらがな・全角半角・大文字小文字の違いを吸収して比べる
+      const norm = t => t.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+      const input = norm(document.getElementById('searchInput').value.trim());
       const cards = document.getElementsByClassName('tool-card');
       let hits = 0;
       for (let i = 0; i < cards.length; i++) {
-        const title = cards[i].querySelector('h3').innerText.toLowerCase();
+        const title = norm(cards[i].querySelector('h3').innerText);
         const descEl = cards[i].querySelector('.tool-desc');
-        const desc = descEl ? descEl.innerText.toLowerCase() : '';
+        const desc = descEl ? norm(descEl.innerText) : '';
         const show = !input || title.includes(input) || desc.includes(input);
         cards[i].style.display = show ? "flex" : "none";
         if (show && input) hits++;
