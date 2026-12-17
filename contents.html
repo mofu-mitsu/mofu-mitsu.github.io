@@ -142,7 +142,8 @@
   </header>
 
   <div class="utility-bar">
-    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ツール名やキーワードで検索..." onkeyup="filterTools()">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ツール名やキーワードで検索..." oninput="filterTools()">
+    <div id="searchResult" style="color:#a14f74; font-size:0.9em; min-height:1.4em;"></div>
     <div class="tag-container">
       <a href="#cat-portal" class="tag-btn"><i class="fas fa-school"></i> 公式ポータル</a>
       <a href="#cat-typology" class="tag-btn"><i class="fas fa-brain"></i> 類型・心理学</a>
@@ -725,19 +726,27 @@
   <script>
     // ツール検索フィルター
     function filterTools() {
-      let input = document.getElementById('searchInput').value.toLowerCase();
-      let cards = document.getElementsByClassName('tool-card');
-      
+      const input = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cards = document.getElementsByClassName('tool-card');
+      let hits = 0;
       for (let i = 0; i < cards.length; i++) {
-        let title = cards[i].querySelector('h3').innerText.toLowerCase();
-        let desc = cards[i].querySelector('.tool-desc').innerText.toLowerCase();
-        
-        if (title.includes(input) || desc.includes(input)) {
-          cards[i].style.display = "flex";
-        } else {
-          cards[i].style.display = "none";
-        }
+        const title = cards[i].querySelector('h3').innerText.toLowerCase();
+        const descEl = cards[i].querySelector('.tool-desc');
+        const desc = descEl ? descEl.innerText.toLowerCase() : '';
+        const show = !input || title.includes(input) || desc.includes(input);
+        cards[i].style.display = show ? "flex" : "none";
+        if (show && input) hits++;
       }
+      // ヒットが無いカテゴリの見出しとグリッドも隠す
+      document.querySelectorAll('.grid-wrapper').forEach(grid => {
+        const anyVisible = [...grid.querySelectorAll('.tool-card')].some(c => c.style.display !== 'none');
+        grid.style.display = anyVisible ? '' : 'none';
+        let prev = grid.previousElementSibling;
+        while (prev && !prev.classList.contains('category-title')) prev = prev.previousElementSibling;
+        if (prev) prev.style.display = anyVisible ? '' : 'none';
+      });
+      document.getElementById('searchResult').textContent =
+        !input ? '' : (hits > 0 ? hits + '件見つかったよ' : '見つからなかった…別の言葉で探してみてね');
     }
 
     // 🆕 上に戻るボタンの表示・非表示コントロール
