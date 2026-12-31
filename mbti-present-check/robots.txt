@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mofu-mitsu.github.io/mbti-present-check/sitemap.xml

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fff7f9"/>
+  <g fill="none" stroke="#e58aa6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" transform="translate(470 90) scale(11)">
+    <rect x="4" y="9" width="16" height="11" rx="1.5"/>
+    <path d="M3 9h18M12 9v11M12 9c-3 0-5-1-5-3s3-3 5 3c2-6 5-5 5-3s-2 3-5 3"/>
+  </g>
+  <text x="600" y="470" text-anchor="middle" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="72" font-weight="700" fill="#333333">MBTIプレゼント診断</text>
+  <text x="600" y="545" text-anchor="middle" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="36" fill="#777777">タイプ別に選ぶ、自分用・贈り物のアイデア</text>
+</svg>

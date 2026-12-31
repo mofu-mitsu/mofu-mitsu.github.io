@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SEO:START (scripts/build.js が site.config.json の siteUrl で書き換えます) -->
+<title>MBTIプレゼント診断|タイプ別に選ぶ、自分用・贈り物のアイデア</title>
+<meta name="description" content="MBTIの16タイプから、自分へのご褒美や大切な人へのプレゼントを探せる診断サイト。予算・用途・避けたいジャンルを選ぶだけ。香水、スイーツ、文房具、もふもふなど8ジャンルで紹介します。">
+<link rel="canonical" href="https://mofu-mitsu.github.io/mbti-present-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBTIプレゼント診断">
+<meta property="og:title" content="MBTIプレゼント診断|タイプ別に選ぶ、自分用・贈り物のアイデア">
+<meta property="og:description" content="MBTIの16タイプから、自分へのご褒美や大切な人へのプレゼントを探せる診断サイト。予算・用途・避けたいジャンルを選ぶだけ。香水、スイーツ、文房具、もふもふなど8ジャンルで紹介します。">
+<meta property="og:url" content="https://mofu-mitsu.github.io/mbti-present-check/">
+<meta property="og:image" content="https://mofu-mitsu.github.io/mbti-present-check/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- SEO:END -->
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-3 0-5-1-5-3s3-3 5 3c2-6 5-5 5-3s-2 3-5 3"/></svg>MBTIプレゼント診断</a>
+  <nav><a href="#types-list">16タイプ一覧</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>MBTIで探す、<br>自分にも、あの人にも合うプレゼント</h1>
+    <p class="lead">タイプを選ぶか、12問の簡易診断で目安のタイプを出して、予算や用途に合う商品アイデアをジャンル別に見られます。</p>
+    <p class="note">※ これは公式のMBTI®診断ではありません。性格の傾向は決めつけではなく、選ぶときのヒントとしてお楽しみください。</p>
+  </section>
+
+  <form id="form" class="grid-cond" novalidate>
+    <section class="step" aria-labelledby="h-mode">
+      <h2 id="h-mode"><span class="num">1</span>だれのために選びますか?</h2>
+      <div class="seg" role="radiogroup" aria-labelledby="h-mode" id="modeSeg"></div>
+    </section>
+
+    <section class="step" aria-labelledby="h-type">
+      <h2 id="h-type"><span class="num">2</span>MBTIタイプ</h2>
+      <div class="tabs2" role="tablist" aria-label="タイプの決め方">
+        <button type="button" role="tab" id="tab-pick" aria-selected="true" aria-controls="pane-pick">タイプを選ぶ</button>
+        <button type="button" role="tab" id="tab-quiz" aria-selected="false" aria-controls="pane-quiz">分からない人は簡易診断(12問)</button>
+      </div>
+      <div id="pane-pick" role="tabpanel" aria-labelledby="tab-pick">
+        <div class="types" id="typeGrid" role="radiogroup" aria-label="16タイプ"></div>
+      </div>
+      <div id="pane-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+        <div class="quiz" id="quiz" aria-live="polite"></div>
+      </div>
+      <p class="note" style="margin-top:10px">選択中: <strong id="picked">まだ選んでいません</strong></p>
+    </section>
+
+    <section class="step" aria-labelledby="h-cond">
+      <h2 id="h-cond"><span class="num">3</span>条件をしぼる</h2>
+      <div class="grid-cond">
+        <div class="field"><span class="lbl">予算</span><div class="seg" role="radiogroup" aria-label="予算" id="budgetSeg"></div></div>
+        <div class="field"><label for="occ">用途・関係性</label><select id="occ"></select></div>
+        <div class="field"><span class="lbl">避けたいジャンル(あれば)</span><div class="seg" id="avoidSeg" role="group" aria-label="避けたいジャンル"></div></div>
+      </div>
+    </section>
+
+    <div class="step">
+      <button class="btn primary lg" type="submit" id="goBtn">結果を見る</button>
+      <p class="err" id="formErr" role="alert"></p>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite" tabindex="-1"></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <h2 id="types-list" style="font-size:15px;color:var(--text)">16タイプ別のプレゼントガイド</h2>
+  <!-- TYPELINKS:START -->
+  <ul>
+    <li><a href="types/intj.html">INTJ(静かな戦略家)</a></li>
+    <li><a href="types/intp.html">INTP(好奇心の探究者)</a></li>
+    <li><a href="types/entj.html">ENTJ(頼れるリーダー)</a></li>
+    <li><a href="types/entp.html">ENTP(発想のいたずら者)</a></li>
+    <li><a href="types/infj.html">INFJ(穏やかな理想家)</a></li>
+    <li><a href="types/infp.html">INFP(やさしい夢見人)</a></li>
+    <li><a href="types/enfj.html">ENFJ(みんなの世話役)</a></li>
+    <li><a href="types/enfp.html">ENFP(ひらめきの人気者)</a></li>
+    <li><a href="types/istj.html">ISTJ(堅実な守り手)</a></li>
+    <li><a href="types/isfj.html">ISFJ(思いやりの守護者)</a></li>
+    <li><a href="types/estj.html">ESTJ(しっかり者の管理役)</a></li>
+    <li><a href="types/esfj.html">ESFJ(みんなを笑顔にする人)</a></li>
+    <li><a href="types/istp.html">ISTP(器用な職人気質)</a></li>
+    <li><a href="types/isfp.html">ISFP(感性のアーティスト)</a></li>
+    <li><a href="types/estp.html">ESTP(行動派の冒険家)</a></li>
+    <li><a href="types/esfp.html">ESFP(場を明るくする人)</a></li>
+  </ul>
+  <!-- TYPELINKS:END -->
+  <p>本サイトは公式のMBTI®診断ではなく、The Myers-Briggs Company とは関係ありません。MBTIは同社の登録商標です。</p>
+  <p>本サイトには、楽天アフィリエイト等の広告(PR)を含む場合があります。商品の価格・在庫・レビューは取得時点の情報で、変更されている場合があります。購入前に販売ページでご確認ください。</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
